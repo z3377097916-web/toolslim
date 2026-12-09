@@ -8,7 +8,8 @@
 
 <br />
 
-[![Platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Linux%20%7C%20Windows-64748B)](docs/ci.workflow.example.yml)
+[![Platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Linux%20%7C%20Windows-64748B)](.github/workflows/ci.yml)
+[![CI](https://github.com/z3377097916-web/toolslim/actions/workflows/ci.yml/badge.svg)](https://github.com/z3377097916-web/toolslim/actions/workflows/ci.yml)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20.0.0-339933?logo=node.js&logoColor=white)](https://nodejs.org)
 [![Zero Dependencies](https://img.shields.io/badge/runtime%20dependencies-0-10B981)](package.json)
 [![Token Savings](https://img.shields.io/badge/context%20savings-85%E2%80%9398%25-38BDF8)](docs/ARCHITECTURE.md)
@@ -179,7 +180,7 @@ ToolSlim is hardened for local-first developer workstations (see [SECURITY.md](S
 - [Architecture & Protocol Details](docs/ARCHITECTURE.md)
 - [DeepSeek Harness (DSH) Native Plugin Guide](docs/DSH_PLUGIN.md)
 - [Example Multi-Server Configuration](examples/toolslim-config.json)
-- [CI Workflow Reference](docs/ci.workflow.example.yml)
+- [CI Workflow Reference](.github/workflows/ci.yml)
 - [Security Policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
 ---

@@ -8,7 +8,8 @@
 
 <br />
 
-[![Platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Linux%20%7C%20Windows-64748B)](docs/ci.workflow.example.yml)
+[![Platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Linux%20%7C%20Windows-64748B)](.github/workflows/ci.yml)
+[![CI](https://github.com/z3377097916-web/toolslim/actions/workflows/ci.yml/badge.svg)](https://github.com/z3377097916-web/toolslim/actions/workflows/ci.yml)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20.0.0-339933?logo=node.js&logoColor=white)](https://nodejs.org)
 [![Zero Dependencies](https://img.shields.io/badge/runtime%20dependencies-0-10B981)](package.json)
 [![Token Savings](https://img.shields.io/badge/context%20savings-85%E2%80%9398%25-38BDF8)](docs/ARCHITECTURE.md)
@@ -164,7 +165,7 @@ toolslim --version | --help                              # 查看版本号与帮
 - [架构与协议深度说明](docs/ARCHITECTURE.md)
 - [DeepSeek Harness (DSH) 原生插件指南](docs/DSH_PLUGIN.md)
 - [多下游 MCP 配置示例](examples/toolslim-config.json)
-- [CI 工作流参考模板](docs/ci.workflow.example.yml)
+- [CI 工作流参考模板](.github/workflows/ci.yml)
 - [安全策略](SECURITY.md) · [贡献指南](CONTRIBUTING.md) · [更新日志](CHANGELOG.md)
 
 ---
