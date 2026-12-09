@@ -1,0 +1,6 @@
+# ToolSlim bundle patch for DeepSeek Harness (DSH).
+# Automatically registers the toolslim Cordis host plugin when installed via:
+#   dsh plugin --profile web add github:z3377097916-web/toolslim
+- insert:
+    - id: toolslim
+      name: toolslim

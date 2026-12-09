@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#07111F"/>
+      <stop offset="100%" stop-color="#0D1B2A"/>
+    </linearGradient>
+    <linearGradient id="funnel" x1="22" y1="24" x2="106" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="55%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <rect x="3" y="3" width="122" height="122" rx="25" stroke="url(#funnel)" stroke-opacity="0.45" stroke-width="2"/>
+  <!-- Bloated input bars compressing into funnel -->
+  <rect x="26" y="24" width="76" height="8" rx="4" fill="#38BDF8" fill-opacity="0.35"/>
+  <rect x="32" y="37" width="64" height="8" rx="4" fill="#10B981" fill-opacity="0.55"/>
+  <!-- Compression funnel geometry -->
+  <path d="M26 52 H102 L74 82 V102 L54 94 V82 L26 52 Z" fill="url(#funnel)" fill-opacity="0.2" stroke="url(#funnel)" stroke-width="4" stroke-linejoin="round"/>
+  <!-- 4 ultra-compact output nodes -->
+  <circle cx="48" cy="64" r="3.5" fill="#10B981"/>
+  <circle cx="59" cy="64" r="3.5" fill="#38BDF8"/>
+  <circle cx="70" cy="64" r="3.5" fill="#818CF8"/>
+  <circle cx="81" cy="64" r="3.5" fill="#34D399"/>
+  <circle cx="64" cy="96" r="5" fill="#10B981"/>
+</svg>

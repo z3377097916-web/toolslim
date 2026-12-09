@@ -1,0 +1,54 @@
+{
+  "servers": {
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "lazy": true,
+      "description": "GitHub repositories, pull requests, issues, and CI workflows"
+    },
+    "postgres": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-postgres", "postgresql://readonly@localhost:5432/app"],
+      "lazy": true,
+      "description": "Read-only PostgreSQL analytics replica"
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "."],
+      "lazy": true,
+      "description": "Workspace file inspection and editing"
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp"],
+      "lazy": true,
+      "description": "Browser automation and visual testing"
+    }
+  },
+  "policy": {
+    "read-only-mode": true,
+    "allow": [],
+    "deny": [
+      "github:delete_*",
+      "*:drop_*",
+      "*:*exec_shell*"
+    ],
+    "redactSecrets": true
+  },
+  "compactor": {
+    "maxDescriptionChars": 140,
+    "maxPropertyDescChars": 64,
+    "stripExamples": true,
+    "stripDefaults": false,
+    "stripTitles": true
+  },
+  "search": {
+    "defaultLimit": 5,
+    "maxLimit": 20,
+    "k1": 1.5,
+    "b": 0.75
+  },
+  "uiPort": 4319,
+  "callTimeoutMs": 30000,
+  "startupTimeoutMs": 15000
+}

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 440" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1120" y2="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#060B15"/>
+      <stop offset="100%" stop-color="#0D1729"/>
+    </linearGradient>
+    <linearGradient id="coreGrad" x1="360" y1="56" x2="760" y2="384" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1120" height="440" rx="18" fill="url(#bg)" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="36" y="40" fill="#F8FAFC" font-family="ui-sans-serif,sans-serif" font-size="18" font-weight="800">ToolSlim Architecture — Lazy MCP Multiplexing &amp; Context Diet Pipeline</text>
+  <text x="36" y="60" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="12">Host LLM sees only 4 compact meta-tools (392 tokens) instead of 150+ raw downstream schemas</text>
+
+  <!-- Left column: Host AI Clients -->
+  <g transform="translate(36, 92)">
+    <rect width="236" height="304" rx="14" fill="#0B1323" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="1.5"/>
+    <text x="18" y="30" fill="#7DD3FC" font-family="ui-monospace,monospace" font-size="12" font-weight="700">AI HOST CLIENTS</text>
+
+    <rect x="16" y="48" width="204" height="40" rx="9" fill="#111D33" stroke="#1E3A5F"/>
+    <text x="30" y="72" fill="#F8FAFC" font-family="ui-sans-serif,sans-serif" font-size="13" font-weight="700">Codex · Claude · Gemini</text>
+
+    <rect x="16" y="100" width="204" height="40" rx="9" fill="#111D33" stroke="#1E3A5F"/>
+    <text x="30" y="124" fill="#F8FAFC" font-family="ui-sans-serif,sans-serif" font-size="13" font-weight="700">Cursor · Antigravity</text>
+
+    <rect x="16" y="152" width="204" height="46" rx="9" fill="#111D33" stroke="#10B981" stroke-opacity="0.6"/>
+    <text x="30" y="173" fill="#6EE7B7" font-family="ui-sans-serif,sans-serif" font-size="13" font-weight="700">DeepSeek Harness (DSH)</text>
+    <text x="30" y="189" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="10.5">Native Cordis Plugin</text>
+
+    <rect x="16" y="212" width="204" height="74" rx="9" fill="#08111F" stroke="#1E293B"/>
+    <text x="28" y="234" fill="#34D399" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700">EXPOSED SURFACE (&lt;900 tok)</text>
+    <text x="28" y="252" fill="#CBD5E1" font-family="ui-monospace,monospace" font-size="11">• slim_search_tools</text>
+    <text x="28" y="266" fill="#CBD5E1" font-family="ui-monospace,monospace" font-size="11">• slim_inspect_tool</text>
+    <text x="28" y="280" fill="#CBD5E1" font-family="ui-monospace,monospace" font-size="11">• slim_call_tool · stats</text>
+  </g>
+
+  <!-- Arrow Left -> Center -->
+  <path d="M276 244 H338" stroke="#38BDF8" stroke-width="2.5"/>
+  <polygon points="338,238 350,244 338,250" fill="#38BDF8"/>
+  <text x="312" y="232" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="10.5">MCP / DSH</text>
+
+  <!-- Center column: ToolSlim Engine -->
+  <g transform="translate(356, 92)">
+    <rect width="408" height="304" rx="14" fill="#0C1628" stroke="url(#coreGrad)" stroke-width="2"/>
+    <text x="20" y="30" fill="#34D399" font-family="ui-monospace,monospace" font-size="12.5" font-weight="800">TOOLSLIM PROXY ENGINE (0 RUNTIME DEPS)</text>
+
+    <rect x="18" y="48" width="180" height="72" rx="10" fill="#101D34" stroke="#1E3A5F"/>
+    <text x="30" y="70" fill="#38BDF8" font-family="ui-sans-serif,sans-serif" font-size="13" font-weight="700">BM25 + Overlap Index</text>
+    <text x="30" y="88" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="10.5">camelCase / snake_case</text>
+    <text x="30" y="104" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="10.5">Top-K compact signatures</text>
+
+    <rect x="210" y="48" width="180" height="72" rx="10" fill="#101D34" stroke="#1E3A5F"/>
+    <text x="222" y="70" fill="#34D399" font-family="ui-sans-serif,sans-serif" font-size="13" font-weight="700">Schema Compactor</text>
+    <text x="222" y="88" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="10.5">Strips examples &amp; prose</text>
+    <text x="222" y="104" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="10.5">Exact token accounting</text>
+
+    <rect x="18" y="134" width="372" height="70" rx="10" fill="#181223" stroke="#F43F5E" stroke-opacity="0.55"/>
+    <text x="30" y="157" fill="#FDA4AF" font-family="ui-sans-serif,sans-serif" font-size="13" font-weight="700">Policy Firewall &amp; Secret Redactor</text>
+    <text x="30" y="176" fill="#CBD5E1" font-family="ui-monospace,monospace" font-size="10.5">allow / deny / read-only-mode (delete|drop|rm|exec|shell|eval)</text>
+    <text x="30" y="192" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="10.5">Masks OpenAI, GitHub, AWS, Bearer, DB URI &amp; PEM keys</text>
+
+    <rect x="18" y="218" width="180" height="68" rx="10" fill="#101D34" stroke="#1E3A5F"/>
+    <text x="30" y="241" fill="#A5B4FC" font-family="ui-sans-serif,sans-serif" font-size="13" font-weight="700">Upstream Pool</text>
+    <text x="30" y="259" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="10.5">Lazy spawn · shell:false</text>
+    <text x="30" y="274" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="10.5">NDJSON + Content-Length</text>
+
+    <rect x="210" y="218" width="180" height="68" rx="10" fill="#101D34" stroke="#1E3A5F"/>
+    <text x="222" y="241" fill="#FBBF24" font-family="ui-sans-serif,sans-serif" font-size="13" font-weight="700">Live Savings UI</text>
+    <text x="222" y="259" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="10.5">127.0.0.1 + 256-bit Auth</text>
+    <text x="222" y="274" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="10.5">Origin CSRF + SSE Stream</text>
+  </g>
+
+  <!-- Arrow Center -> Right -->
+  <path d="M768 244 H830" stroke="#10B981" stroke-width="2.5"/>
+  <polygon points="830,238 842,244 830,250" fill="#10B981"/>
+  <text x="804" y="232" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="10.5">JSON-RPC</text>
+
+  <!-- Right column: Downstream MCP Servers -->
+  <g transform="translate(848, 92)">
+    <rect width="236" height="304" rx="14" fill="#0B1323" stroke="#10B981" stroke-opacity="0.5" stroke-width="1.5"/>
+    <text x="18" y="30" fill="#6EE7B7" font-family="ui-monospace,monospace" font-size="12" font-weight="700">DOWNSTREAM MCP SERVERS</text>
+
+    <rect x="16" y="48" width="204" height="40" rx="9" fill="#111D33" stroke="#1E3A5F"/>
+    <text x="30" y="72" fill="#F8FAFC" font-family="ui-sans-serif,sans-serif" font-size="13" font-weight="700">GitHub · Jira · Slack</text>
+
+    <rect x="16" y="100" width="204" height="40" rx="9" fill="#111D33" stroke="#1E3A5F"/>
+    <text x="30" y="124" fill="#F8FAFC" font-family="ui-sans-serif,sans-serif" font-size="13" font-weight="700">Postgres · Kubernetes</text>
+
+    <rect x="16" y="152" width="204" height="40" rx="9" fill="#111D33" stroke="#1E3A5F"/>
+    <text x="30" y="176" fill="#F8FAFC" font-family="ui-sans-serif,sans-serif" font-size="13" font-weight="700">AWS · Stripe · Playwright</text>
+
+    <rect x="16" y="204" width="204" height="82" rx="9" fill="#08111F" stroke="#1E293B"/>
+    <text x="28" y="226" fill="#FBBF24" font-family="ui-monospace,monospace" font-size="11" font-weight="700">ON-DEMAND EXECUTION</text>
+    <text x="28" y="246" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="10.5">60–300+ raw schemas stay</text>
+    <text x="28" y="262" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="10.5">outside the prompt window</text>
+    <text x="28" y="278" fill="#34D399" font-family="ui-monospace,monospace" font-size="10.5">until lazily searched.</text>
+  </g>
+</svg>

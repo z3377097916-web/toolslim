@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ToolSlim — Live Token-Savings Dashboard</title>
+  <style>
+    :root {
+      --bg: #060a13;
+      --panel: #0e1627;
+      --panel-2: #131e34;
+      --border: #1e2d4a;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --emerald: #10b981;
+      --cyan: #38bdf8;
+      --indigo: #818cf8;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 15% 10%, rgba(16,185,129,0.12), transparent 45%),
+                  radial-gradient(circle at 85% 15%, rgba(56,189,248,0.12), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 28px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(14,22,39,0.82);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--emerald), var(--cyan));
+      display: grid; place-items: center; font-weight: 900; color: #05111a; font-size: 16px;
+    }
+    .brand h1 { margin: 0; font-size: 18px; letter-spacing: -0.3px; }
+    .brand span { color: var(--muted); font-size: 12.5px; }
+    .hdr-actions { display: flex; align-items: center; gap: 10px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: var(--panel-2); border: 1px solid var(--border); color: var(--text);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
+    button {
+      padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--panel-2); color: var(--text); font-weight: 600; font-size: 12.5px; cursor: pointer;
+    }
+    button:hover { border-color: var(--cyan); }
+    button.primary {
+      background: linear-gradient(135deg, var(--emerald), var(--cyan));
+      color: #05111a; border: none; font-weight: 800;
+    }
+    button.danger { border-color: rgba(244,63,94,0.5); color: #fda4af; }
+    main { max-width: 1360px; margin: 0 auto; padding: 24px 28px 40px; display: grid; gap: 20px; }
+    .hero-grid { display: grid; grid-template-columns: 320px 1fr; gap: 20px; }
+    @media (max-width: 960px) { .hero-grid, .split-grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px; box-shadow: 0 12px 32px rgba(0,0,0,0.28);
+    }
+    .card h2 { margin: 0 0 14px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+    .gauge-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    .gauge-sub { margin-top: 10px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    @media (max-width: 960px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi {
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+    }
+    .kpi-label { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
+    .kpi-val { font-size: 26px; font-weight: 800; margin-top: 6px; font-variant-numeric: tabular-nums; }
+    .kpi-foot { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+    .c-emerald { color: var(--emerald); }
+    .c-cyan { color: var(--cyan); }
+    .c-amber { color: var(--amber); }
+    .c-rose { color: var(--rose); }
+    .policy-bar {
+      margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .toggle-row { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; font-size: 13px; }
+    .toggle-row label { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
+    .split-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; }
+    .search-row { display: flex; gap: 8px; margin-bottom: 12px; }
+    input, textarea, select {
+      background: #080e1a; border: 1px solid #263656; color: var(--text);
+      border-radius: 10px; padding: 9px 12px; font-size: 13px; font-family: inherit;
+    }
+    input[type="text"] { flex: 1; }
+    textarea { width: 100%; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; min-height: 76px; }
+    .list { display: grid; gap: 8px; max-height: 440px; overflow-y: auto; padding-right: 4px; }
+    .tool-item {
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; cursor: pointer; transition: border-color .15s;
+    }
+    .tool-item:hover, .tool-item.active { border-color: var(--cyan); }
+    .tool-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .tool-id { font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; font-weight: 700; color: #f8fafc; }
+    .badge {
+      padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      font-family: ui-monospace, Menlo, monospace;
+    }
+    .b-ok { background: rgba(16,185,129,0.16); color: #34d399; border: 1px solid rgba(16,185,129,0.35); }
+    .b-block { background: rgba(244,63,94,0.16); color: #fda4af; border: 1px solid rgba(244,63,94,0.4); }
+    .b-info { background: rgba(56,189,248,0.14); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.32); }
+    .tool-sig { font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; color: var(--cyan); margin-top: 4px; word-break: break-all; }
+    .tool-desc { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    pre {
+      background: #070c17; border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px; font-size: 11.5px; line-height: 1.5; color: #cbd5e1;
+      overflow: auto; max-height: 220px; margin: 8px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .event-item {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+      padding: 8px 10px; border-radius: 9px; background: #0a1120; border: 1px solid #182540; font-size: 12px;
+    }
+    .event-time { color: var(--muted); font-family: ui-monospace, monospace; font-size: 11px; white-space: nowrap; }
+    .servers-strip { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .srv-chip {
+      background: #0a1222; border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 12px; font-size: 12px; display: flex; align-items: center; gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">TS</div>
+      <div>
+        <h1>ToolSlim Control Plane</h1>
+        <span>MCP Context Diet Proxy · BM25 Router · Policy Firewall</span>
+      </div>
+    </div>
+    <div class="hdr-actions">
+      <span class="pill"><span class="dot" id="sseDot"></span><span id="sseStatus">SSE Connecting…</span></span>
+      <button id="syncBtn">Sync Catalog</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-grid">
+      <div class="card gauge-wrap">
+        <h2 style="width:100%;"><span>Token Reduction</span><span class="badge b-ok" id="toolCountBadge">0 tools</span></h2>
+        <svg viewBox="0 0 180 180" width="168" height="168" aria-label="Token savings gauge">
+          <defs>
+            <linearGradient id="gArc" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#10b981" />
+              <stop offset="100%" stop-color="#38bdf8" />
+            </linearGradient>
+          </defs>
+          <circle cx="90" cy="90" r="72" fill="none" stroke="#182540" stroke-width="14" />
+          <circle id="gaugeArc" cx="90" cy="90" r="72" fill="none" stroke="url(#gArc)" stroke-width="14"
+                  stroke-linecap="round" stroke-dasharray="452.39" stroke-dashoffset="452.39"
+                  transform="rotate(-90 90 90)" style="transition: stroke-dashoffset 0.5s ease;" />
+          <text id="gaugePct" x="90" y="88" text-anchor="middle" fill="#f8fafc" font-size="32" font-weight="900">0%</text>
+          <text x="90" y="110" text-anchor="middle" fill="#94a3b8" font-size="11.5" font-weight="600">CONTEXT SAVED</text>
+        </svg>
+        <div class="gauge-sub" id="gaugeDetail">Raw: 0 tokens → ToolSlim: 0 tokens</div>
+      </div>
+
+      <div class="card">
+        <h2><span>Live Budget &amp; Firewall Telemetry</span><span id="policyTag" class="badge b-info">standard</span></h2>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-label">Saved / Turn</div>
+            <div class="kpi-val c-emerald" id="kpiSaved">0</div>
+            <div class="kpi-foot" id="kpiRawFoot">from 0 raw tokens</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">BM25 Searches</div>
+            <div class="kpi-val c-cyan" id="kpiSearches">0</div>
+            <div class="kpi-foot" id="kpiInspects">0 schema inspections</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Blocked Calls</div>
+            <div class="kpi-val c-rose" id="kpiBlocked">0</div>
+            <div class="kpi-foot" id="kpiAllowed">0 allowed calls</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Secrets Redacted</div>
+            <div class="kpi-val c-amber" id="kpiRedacted">0</div>
+            <div class="kpi-foot" id="kpiLatency">avg 0 ms latency</div>
+          </div>
+        </div>
+
+        <div class="policy-bar">
+          <div class="toggle-row">
+            <label><input type="checkbox" id="chkReadOnly" /> Read-Only Mode (block delete/drop/rm/exec/shell)</label>
+            <label><input type="checkbox" id="chkRedact" checked /> Secret Redaction Firewall</label>
+          </div>
+          <div class="servers-strip" id="serversStrip"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="split-grid">
+      <div class="card">
+        <h2><span>BM25 Indexed Tool Catalog</span><span id="searchMeta" style="font-size:12px;color:var(--muted);"></span></h2>
+        <div class="search-row">
+          <input type="text" id="searchInput" placeholder="Search tools via BM25 (e.g. pull request, sql query, pod logs, delete)..." />
+          <select id="serverFilter"><option value="">All servers</option></select>
+          <button class="primary" id="searchBtn">Search</button>
+        </div>
+        <div class="list" id="toolList"></div>
+      </div>
+
+      <div style="display:grid; gap:20px;">
+        <div class="card">
+          <h2><span>Lazy Schema Inspector &amp; Safe Call Tester</span></h2>
+          <div id="inspectEmpty" style="color:var(--muted);font-size:13px;">Select any indexed tool on the left to inspect its compacted schema and test Policy Firewall routing.</div>
+          <div id="inspectBox" style="display:none;">
+            <div class="tool-top">
+              <span class="tool-id" id="inspToolId"></span>
+              <span class="badge" id="inspPolicyBadge"></span>
+            </div>
+            <div class="tool-desc" id="inspSavings"></div>
+            <pre id="inspSchema"></pre>
+            <label style="font-size:12px;color:var(--muted);display:block;margin:8px 0 4px;">Arguments (JSON)</label>
+            <textarea id="callArgs">{}</textarea>
+            <div style="display:flex;gap:8px;margin-top:8px;">
+              <button class="primary" id="runCallBtn">Run via slim_call_tool</button>
+            </div>
+            <pre id="callOutput" style="display:none;"></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2><span>Real-Time SSE Event Feed</span><span class="badge b-info" id="eventCount">0 events</span></h2>
+          <div class="list" id="eventList" style="max-height:220px;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const TOKEN = '__TOOLSLIM_TOKEN__'
+    const headers = () => ({ 'Authorization': 'Bearer ' + TOKEN, 'Content-Type': 'application/json' })
+    let state = null
+    let selectedToolId = null
+
+    async function api(path, opts = {}) {
+      const res = await fetch(path, { ...opts, headers: { ...headers(), ...(opts.headers || {}) } })
+      return res.json()
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+    }
+
+    function renderState(data) {
+      state = data
+      const d = data.diet || {}
+      const m = data.metrics || {}
+      const pct = Number(d.reductionPercent || 0)
+      const circ = 2 * Math.PI * 72
+      document.getElementById('gaugeArc').style.strokeDashoffset = String(circ * (1 - Math.min(100, Math.max(0, pct)) / 100))
+      document.getElementById('gaugePct').textContent = pct.toFixed(1) + '%'
+      document.getElementById('toolCountBadge').textContent = (d.toolCount || 0) + ' tools'
+      document.getElementById('gaugeDetail').textContent =
+        `Raw: ${(d.rawCatalogTokens || 0).toLocaleString()} tokens → ToolSlim: ${(d.metaToolsTokens || 0).toLocaleString()} tokens`
+
+      document.getElementById('kpiSaved').textContent = (d.savedTokens || 0).toLocaleString()
+      document.getElementById('kpiRawFoot').textContent = `from ${(d.rawCatalogTokens || 0).toLocaleString()} raw tokens`
+      document.getElementById('kpiSearches').textContent = String(m.searchCalls || 0)
+      document.getElementById('kpiInspects').textContent = `${m.inspectCalls || 0} schema inspections`
+      document.getElementById('kpiBlocked').textContent = String(m.toolCallsBlocked || 0)
+      document.getElementById('kpiAllowed').textContent = `${m.toolCallsSucceeded || 0} allowed calls`
+      document.getElementById('kpiRedacted').textContent = String(m.secretsRedacted || 0)
+      document.getElementById('kpiLatency').textContent = `avg ${m.avgLatencyMs || 0} ms latency`
+
+      const pol = data.policy || {}
+      document.getElementById('chkReadOnly').checked = Boolean(pol.readOnlyMode)
+      document.getElementById('chkRedact').checked = pol.redactSecrets !== false
+      const tag = document.getElementById('policyTag')
+      tag.textContent = pol.readOnlyMode ? 'READ-ONLY FIREWALL' : 'STANDARD POLICY'
+      tag.className = 'badge ' + (pol.readOnlyMode ? 'b-block' : 'b-info')
+
+      const servers = data.servers || []
+      const filterEl = document.getElementById('serverFilter')
+      const prevServer = filterEl.value
+      filterEl.innerHTML = '<option value="">All servers</option>' +
+        servers.map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.id)} (${s.toolCount})</option>`).join('')
+      filterEl.value = prevServer
+
+      document.getElementById('serversStrip').innerHTML = servers.map((s) =>
+        `<div class="srv-chip"><span class="dot" style="background:${s.status === 'error' ? '#f43f5e' : '#10b981'}"></span><strong>${escapeHtml(s.id)}</strong><span style="color:var(--muted)">${escapeHtml(s.status)} · ${s.toolCount} tools · ${s.callCount} calls</span></div>`
+      ).join('')
+
+      if (!document.getElementById('searchInput').value.trim()) {
+        renderToolList(data.tools || [], `${(data.tools || []).length} indexed tools`)
+      }
+      renderEvents(data.events || [])
+    }
+
+    function renderToolList(tools, metaText) {
+      document.getElementById('searchMeta').textContent = metaText
+      const el = document.getElementById('toolList')
+      if (!tools.length) {
+        el.innerHTML = '<div style="color:var(--muted);font-size:13px;padding:12px;">No matching tools found.</div>'
+        return
+      }
+      el.innerHTML = tools.map((t) => {
+        const badgeCls = t.policy === 'blocked' ? 'b-block' : 'b-ok'
+        const scoreTag = typeof t.score === 'number' ? `<span class="badge b-info">BM25 ${t.score.toFixed(2)}</span>` : ''
+        return `
+          <div class="tool-item ${selectedToolId === t.tool_id ? 'active' : ''}" data-tool="${escapeHtml(t.tool_id)}">
+            <div class="tool-top">
+              <span class="tool-id">${escapeHtml(t.tool_id)}</span>
+              <span style="display:flex;gap:6px;">${scoreTag}<span class="badge ${badgeCls}">${escapeHtml(t.policy || 'allowed')}</span></span>
+            </div>
+            <div class="tool-sig">${escapeHtml(t.signature || '')}</div>
+            <div class="tool-desc">${escapeHtml(t.description || '')}</div>
+          </div>`
+      }).join('')
+
+      for (const node of el.querySelectorAll('.tool-item')) {
+        node.addEventListener('click', () => inspectTool(node.getAttribute('data-tool')))
+      }
+    }
+
+    function renderEvents(events) {
+      document.getElementById('eventCount').textContent = `${events.length} events`
+      const el = document.getElementById('eventList')
+      el.innerHTML = events.slice(0, 40).map((ev) => {
+        const cls = ev.type === 'call_blocked' || ev.type === 'call_error' ? 'b-block' : (ev.type === 'call_ok' ? 'b-ok' : 'b-info')
+        const detail = ev.toolId || ev.query || (ev.toolCount !== undefined ? `${ev.toolCount} tools (${ev.reductionPercent}% saved)` : '')
+        const t = ev.timestamp ? ev.timestamp.slice(11, 19) : ''
+        return `<div class="event-item"><span><span class="badge ${cls}">${escapeHtml(ev.type)}</span> ${escapeHtml(detail)} ${ev.reason ? '— ' + escapeHtml(ev.reason) : ''}</span><span class="event-time">${escapeHtml(t)}</span></div>`
+      }).join('')
+    }
+
+    async function refreshState() {
+      const data = await api('/api/state')
+      if (data && data.ok) renderState(data)
+    }
+
+    async function runSearch() {
+      const q = document.getElementById('searchInput').value.trim()
+      const srv = document.getElementById('serverFilter').value
+      if (!q) {
+        const all = (state && state.tools) || []
+        const filtered = srv ? all.filter((t) => t.server === srv) : all
+        renderToolList(filtered, `${filtered.length} indexed tools`)
+        return
+      }
+      const res = await api(`/api/search?q=${encodeURIComponent(q)}&limit=15&server=${encodeURIComponent(srv)}`)
+      if (res && res.ok) {
+        renderToolList(res.tools, `${res.returned} hits for "${q}"`)
+      }
+    }
+
+    async function inspectTool(toolId) {
+      selectedToolId = toolId
+      const res = await api(`/api/inspect?tool_id=${encodeURIComponent(toolId)}`)
+      if (!res || !res.ok) return
+      document.getElementById('inspectEmpty').style.display = 'none'
+      document.getElementById('inspectBox').style.display = 'block'
+      document.getElementById('inspToolId').textContent = res.tool.tool_id
+      const badge = document.getElementById('inspPolicyBadge')
+      badge.textContent = res.policy.allowed ? 'ALLOWED' : 'BLOCKED'
+      badge.className = 'badge ' + (res.policy.allowed ? 'b-ok' : 'b-block')
+      document.getElementById('inspSavings').textContent =
+        `Compacted schema: ${res.tokenStats.compactTokens} tokens (was ${res.tokenStats.originalTokens} raw, -${res.tokenStats.reductionPercent}%). ${res.policy.reason}`
+      document.getElementById('inspSchema').textContent = JSON.stringify(res.tool, null, 2)
+      document.getElementById('callOutput').style.display = 'none'
+    }
+
+    document.getElementById('searchBtn').addEventListener('click', runSearch)
+    document.getElementById('searchInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') runSearch() })
+    document.getElementById('serverFilter').addEventListener('change', runSearch)
+
+    document.getElementById('runCallBtn').addEventListener('click', async () => {
+      if (!selectedToolId) return
+      let args = {}
+      try {
+        args = JSON.parse(document.getElementById('callArgs').value || '{}')
+      } catch (err) {
+        alert('Invalid JSON arguments: ' + err.message)
+        return
+      }
+      const res = await api('/api/call', {
+        method: 'POST',
+        body: JSON.stringify({ tool_id: selectedToolId, arguments: args }),
+      })
+      const out = document.getElementById('callOutput')
+      out.style.display = 'block'
+      out.textContent = JSON.stringify(res, null, 2)
+      refreshState()
+    })
+
+    document.getElementById('chkReadOnly').addEventListener('change', async (e) => {
+      await api('/api/policy', { method: 'POST', body: JSON.stringify({ readOnlyMode: e.target.checked }) })
+      refreshState()
+      if (selectedToolId) inspectTool(selectedToolId)
+    })
+
+    document.getElementById('chkRedact').addEventListener('change', async (e) => {
+      await api('/api/policy', { method: 'POST', body: JSON.stringify({ redactSecrets: e.target.checked }) })
+      refreshState()
+    })
+
+    document.getElementById('syncBtn').addEventListener('click', async () => {
+      await api('/api/sync', { method: 'POST', body: '{}' })
+      refreshState()
+    })
+
+    function connectSse() {
+      const es = new EventSource(`/api/events?token=${encodeURIComponent(TOKEN)}`)
+      es.onopen = () => {
+        document.getElementById('sseStatus').textContent = 'SSE Live'
+        document.getElementById('sseDot').style.background = '#10b981'
+      }
+      es.onmessage = () => { refreshState() }
+      es.onerror = () => {
+        document.getElementById('sseStatus').textContent = 'Reconnecting…'
+        document.getElementById('sseDot').style.background = '#f59e0b'
+      }
+    }
+
+    refreshState()
+    connectSse()
+  </script>
+</body>
+</html>

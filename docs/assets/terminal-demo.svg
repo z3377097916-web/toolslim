@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" fill="none">
+  <rect width="980" height="420" rx="16" fill="#070C17" stroke="#1E293B" stroke-width="1.5"/>
+  <!-- macOS window header -->
+  <rect width="980" height="38" rx="16" fill="#0E1627"/>
+  <rect y="22" width="980" height="16" fill="#0E1627"/>
+  <circle cx="22" cy="19" r="6" fill="#F43F5E"/>
+  <circle cx="42" cy="19" r="6" fill="#F59E0B"/>
+  <circle cx="62" cy="19" r="6" fill="#10B981"/>
+  <text x="490" y="23" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12">toolslim demo — 60-Tool Enterprise MCP Context Diet</text>
+
+  <g transform="translate(28, 66)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13">
+    <text x="0" y="0" fill="#34D399">$ node bin/toolslim.js demo</text>
+
+    <text x="0" y="32" fill="#38BDF8" font-weight="700">ToolSlim v1.0.0 — Live 60-Tool MCP Context Diet Demo</text>
+    <text x="0" y="52" fill="#64748B">Real child-process downstream MCP server · Zero API keys · Zero runtime deps</text>
+
+    <text x="0" y="84" fill="#F8FAFC" font-weight="700">1. Context Diet &amp; Schema Compaction</text>
+    <text x="16" y="106" fill="#CBD5E1">Downstream Catalog : 60 enterprise MCP tools (synced in 29ms)</text>
+    <text x="16" y="126" fill="#FDA4AF">Raw Context Cost   : 24,103 tokens/turn</text>
+    <text x="16" y="146" fill="#6EE7B7">ToolSlim 4 Tools   : 392 tokens/turn (slim_search_tools, slim_inspect_tool, slim_call_tool, slim_budget_stats)</text>
+    <text x="16" y="166" fill="#34D399" font-weight="700">Token Reduction    : [########################] 98.4% (-23,711 tokens/turn)</text>
+
+    <text x="0" y="198" fill="#F8FAFC" font-weight="700">2. BM25 + Token-Overlap Lazy Discovery</text>
+    <text x="16" y="220" fill="#CBD5E1">Query &quot;github pull request review diff&quot; -&gt; </text>
+    <text x="364" y="220" fill="#38BDF8">enterprise:github_get_pull_request (score=26.40)</text>
+    <text x="16" y="240" fill="#CBD5E1">Query &quot;postgres slow sql query&quot;         -&gt; </text>
+    <text x="364" y="240" fill="#38BDF8">enterprise:postgres_list_slow_queries (score=22.91)</text>
+    <text x="16" y="260" fill="#94A3B8">Lazy Inspect 1 Schema                   -&gt; 523 -&gt; 221 tokens (-57.74%)</text>
+
+    <text x="0" y="292" fill="#F8FAFC" font-weight="700">3. Live Downstream Routing, Secret Redaction &amp; Policy Firewall</text>
+    <text x="16" y="314" fill="#34D399">PASS</text>
+    <text x="60" y="314" fill="#CBD5E1">Safe call    : enterprise:postgres_query_sql executed in 1ms</text>
+    <text x="16" y="334" fill="#FBBF24">MASK</text>
+    <text x="60" y="334" fill="#CBD5E1">Redaction    : enterprise:fs_get_diagnostics_bundle auto-redacted 3 credential(s)</text>
+    <text x="16" y="354" fill="#F43F5E">DENY</text>
+    <text x="60" y="354" fill="#FDA4AF">Policy Block : enterprise:postgres_drop_table -&gt; POLICY_READ_ONLY_BLOCKED (read-only-mode:drop)</text>
+  </g>
+</svg>

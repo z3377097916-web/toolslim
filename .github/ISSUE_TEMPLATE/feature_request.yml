@@ -1,0 +1,19 @@
+name: Feature Request
+description: Suggest a new compaction strategy, policy rule, host installer target, or dashboard feature
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Workflow
+      description: What MCP context bloat or routing workflow are you trying to improve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Expected CLI flags, policy config, MCP tool parameters, or UX behavior.
+    validations:
+      required: true

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1200" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050A12"/>
+      <stop offset="50%" stop-color="#0A1424"/>
+      <stop offset="100%" stop-color="#0C1B2A"/>
+    </linearGradient>
+    <radialGradient id="glowEmerald" cx="18%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCyan" cx="84%" cy="72%" r="48%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="420" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="48%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="barGrad" x1="0" y1="0" x2="360" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="340" rx="22" fill="url(#bgGrad)"/>
+  <rect width="1200" height="340" rx="22" fill="url(#glowEmerald)"/>
+  <rect width="1200" height="340" rx="22" fill="url(#glowCyan)"/>
+  <rect x="1.5" y="1.5" width="1197" height="337" rx="20.5" stroke="#1E3A5F" stroke-opacity="0.7" stroke-width="1.5"/>
+
+  <!-- Background grid -->
+  <g stroke="#1E293B" stroke-opacity="0.4" stroke-width="1">
+    <line x1="0" y1="85" x2="1200" y2="85"/>
+    <line x1="0" y1="170" x2="1200" y2="170"/>
+    <line x1="0" y1="255" x2="1200" y2="255"/>
+    <line x1="240" y1="0" x2="240" y2="340"/>
+    <line x1="480" y1="0" x2="480" y2="340"/>
+    <line x1="720" y1="0" x2="720" y2="340"/>
+    <line x1="960" y1="0" x2="960" y2="340"/>
+  </g>
+
+  <!-- Left brand section -->
+  <g transform="translate(64, 58)">
+    <rect x="0" y="0" width="248" height="30" rx="15" fill="#0A1626" stroke="#10B981" stroke-opacity="0.55"/>
+    <circle cx="16" cy="15" r="4.5" fill="#10B981"/>
+    <text x="30" y="19.5" fill="#A7F3D0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700">0 DEPENDENCIES · MCP + DSH</text>
+
+    <text x="0" y="98" fill="url(#titleGrad)" font-family="ui-sans-serif,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="68" font-weight="900" letter-spacing="-2">ToolSlim</text>
+
+    <text x="2" y="138" fill="#E2E8F0" font-family="ui-sans-serif,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="21" font-weight="600">Cut 85–98% of MCP Tool Schema Bloat Instantly.</text>
+    <text x="2" y="168" fill="#94A3B8" font-family="ui-sans-serif,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="15.5">MCP Context Diet Proxy · BM25 Dynamic Tool Router · Policy Firewall · Live Savings UI</text>
+
+    <g transform="translate(0, 196)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700">
+      <rect x="0" y="0" width="142" height="30" rx="8" fill="#0B1524" stroke="#1E3A5F"/>
+      <text x="14" y="19" fill="#34D399">4 Meta-Tools</text>
+
+      <rect x="154" y="0" width="140" height="30" rx="8" fill="#0B1524" stroke="#1E3A5F"/>
+      <text x="168" y="19" fill="#38BDF8">BM25 Discovery</text>
+
+      <rect x="306" y="0" width="148" height="30" rx="8" fill="#0B1524" stroke="#1E3A5F"/>
+      <text x="320" y="19" fill="#F472B6">Policy Firewall</text>
+
+      <rect x="466" y="0" width="150" height="30" rx="8" fill="#0B1524" stroke="#1E3A5F"/>
+      <text x="480" y="19" fill="#FBBF24">Secret Redactor</text>
+    </g>
+  </g>
+
+  <!-- Right token-diet visual card -->
+  <g transform="translate(744, 42)">
+    <rect x="0" y="0" width="396" height="256" rx="18" fill="#0B1323" stroke="#1E3A5F" stroke-width="1.6"/>
+    <text x="22" y="34" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" font-weight="700">CONTEXT WINDOW BENCHMARK (60 MCP TOOLS)</text>
+
+    <!-- Before bar -->
+    <text x="22" y="68" fill="#FDA4AF" font-family="ui-sans-serif,sans-serif" font-size="13" font-weight="700">Without ToolSlim (Direct MCP)</text>
+    <text x="374" y="68" text-anchor="end" fill="#FDA4AF" font-family="ui-monospace,monospace" font-size="13" font-weight="700">24,103 tokens</text>
+    <rect x="22" y="78" width="352" height="18" rx="9" fill="#1E293B"/>
+    <rect x="22" y="78" width="346" height="18" rx="9" fill="#F43F5E" fill-opacity="0.82"/>
+
+    <!-- After bar -->
+    <text x="22" y="128" fill="#6EE7B7" font-family="ui-sans-serif,sans-serif" font-size="13" font-weight="700">With ToolSlim (4 Meta-Tools)</text>
+    <text x="374" y="128" text-anchor="end" fill="#6EE7B7" font-family="ui-monospace,monospace" font-size="13" font-weight="700">392 tokens</text>
+    <rect x="22" y="138" width="352" height="18" rx="9" fill="#1E293B"/>
+    <rect x="22" y="138" width="16" height="18" rx="9" fill="url(#barGrad)"/>
+
+    <!-- Divider -->
+    <line x1="22" y1="178" x2="374" y2="178" stroke="#1E293B" stroke-width="1"/>
+
+    <!-- Big metric -->
+    <text x="22" y="218" fill="#34D399" font-family="ui-sans-serif,sans-serif" font-size="36" font-weight="900">-98.4%</text>
+    <text x="166" y="206" fill="#E2E8F0" font-family="ui-sans-serif,sans-serif" font-size="14" font-weight="700">23,711 tokens saved / turn</text>
+    <text x="166" y="226" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="11.5">Lazy spawn · Read-only firewall</text>
+  </g>
+</svg>

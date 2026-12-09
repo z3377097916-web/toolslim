@@ -1,0 +1,93 @@
+{
+  "name": "toolslim",
+  "version": "1.0.0",
+  "description": "Zero-dependency MCP Context Diet Proxy & Dynamic Tool Router: cut 85-95% of MCP tool schema tokens with BM25 lazy discovery, schema compaction, dangerous-tool policy firewall, native DSH plugin & live savings dashboard.",
+  "license": "MIT",
+  "author": "z3377097916-web",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./types/index.d.ts",
+  "bin": {
+    "toolslim": "./bin/toolslim.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./dsh": "./src/dsh/plugin.js",
+    "./mcp": "./src/mcp/server.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "types/",
+    "docs/",
+    "examples/",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "SECURITY.md",
+    "CONTRIBUTING.md",
+    "CHANGELOG.md"
+  ],
+  "icon": "./icon.svg",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node ./bin/toolslim.js serve",
+    "ui": "node ./bin/toolslim.js ui",
+    "analyze": "node ./bin/toolslim.js analyze",
+    "demo": "node ./bin/toolslim.js demo",
+    "test": "node --test",
+    "test:verbose": "node --test --test-reporter=spec",
+    "check": "node --check bin/toolslim.js src/index.js src/core/*.js src/proxy/*.js src/mcp/*.js src/dsh/*.js src/installer/*.js src/ui/*.js src/cli/*.js && npm test"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "mcp-proxy",
+    "token-optimization",
+    "context-engineering",
+    "ai-agents",
+    "bm25",
+    "tool-router",
+    "schema-compaction",
+    "claude-code",
+    "codex",
+    "gemini-cli",
+    "deepseek-harness",
+    "dsh-plugin",
+    "cli"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/z3377097916-web/toolslim.git"
+  },
+  "homepage": "https://github.com/z3377097916-web/toolslim#readme",
+  "bugs": {
+    "url": "https://github.com/z3377097916-web/toolslim/issues"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "*"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-tools": {
+      "optional": true
+    }
+  },
+  "dsh": {
+    "engines": {
+      "dsh": ">=0.2.0-rc.1 <0.3.0"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
